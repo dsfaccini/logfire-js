@@ -18,7 +18,7 @@ import {
   ATTR_VCS_REPOSITORY_REF_REVISION,
   ATTR_VCS_REPOSITORY_URL_FULL,
 } from '@opentelemetry/semantic-conventions/incubating'
-import { reportError, ULIDGenerator } from 'logfire'
+import { AISpanProcessor, reportError, ULIDGenerator } from 'logfire'
 
 import { logfireConfig } from './logfireConfig'
 import { periodicMetricReader } from './metricExporter'
@@ -55,6 +55,7 @@ export function start() {
   const propagator = logfireConfig.distributedTracing ? new W3CTraceContextPropagator() : undefined
 
   const processor = logfireSpanProcessor(logfireConfig.console)
+  const aiProcessor = logfireConfig.aiInstrumentation ? new AISpanProcessor() : undefined
   const sdk = new NodeSDK({
     autoDetectResources: false,
     contextManager,
@@ -62,7 +63,7 @@ export function start() {
     instrumentations: [getNodeAutoInstrumentations(logfireConfig.nodeAutoInstrumentations), ...logfireConfig.instrumentations],
     metricReader: logfireConfig.metrics === false ? undefined : periodicMetricReader(),
     resource,
-    spanProcessors: [processor, ...logfireConfig.additionalSpanProcessors],
+    spanProcessors: [...(aiProcessor ? [aiProcessor] : []), processor, ...logfireConfig.additionalSpanProcessors],
     textMapPropagator: propagator,
   })
 

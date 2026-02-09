@@ -1,0 +1,20 @@
+{
+  "name": "@pydantic/logfire-vercel-ai-example",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types --disable-warning=ExperimentalWarning index.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^1.3.22",
+    "@pydantic/logfire-node": "workspace:*",
+    "ai": "^4.3.16",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
