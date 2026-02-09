@@ -49,6 +49,11 @@ export interface LogfireConfigOptions {
    */
   advanced?: AdvancedLogfireConfigOptions
   /**
+   * Whether to automatically enrich AI SDK (Vercel AI) spans with logfire attributes.
+   * Defaults to true.
+   */
+  aiInstrumentation?: boolean
+  /**
    * Settings for the source code of the project.
    */
   codeSource?: CodeSource
@@ -130,6 +135,7 @@ const DEFAULT_AUTO_INSTRUMENTATION_CONFIG: InstrumentationConfigMap = {
 
 export interface LogfireConfig {
   additionalSpanProcessors: SpanProcessor[]
+  aiInstrumentation: boolean
   authorizationHeaders: Record<string, string>
   baseUrl: string
   codeSource: CodeSource | undefined
@@ -152,6 +158,7 @@ export interface LogfireConfig {
 
 const DEFAULT_LOGFIRE_CONFIG: LogfireConfig = {
   additionalSpanProcessors: [],
+  aiInstrumentation: true,
   authorizationHeaders: {},
   baseUrl: '',
   codeSource: undefined,
@@ -190,6 +197,7 @@ export function configure(config: LogfireConfigOptions = {}) {
 
   Object.assign(logfireConfig, {
     additionalSpanProcessors: cnf.additionalSpanProcessors ?? [],
+    aiInstrumentation: cnf.aiInstrumentation !== false,
     authorizationHeaders: {
       Authorization: token ?? '',
     },

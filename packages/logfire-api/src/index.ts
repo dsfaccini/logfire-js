@@ -2,6 +2,7 @@
 import { Span, SpanStatusCode, context as TheContextAPI, trace as TheTraceAPI } from '@opentelemetry/api'
 import { ATTR_EXCEPTION_MESSAGE, ATTR_EXCEPTION_STACKTRACE } from '@opentelemetry/semantic-conventions'
 
+import * as AIExports from './ai'
 import * as AttributeScrubbingExports from './AttributeScrubber'
 import {
   ATTRIBUTES_EXCEPTION_FINGERPRINT_KEY,
@@ -18,6 +19,7 @@ import { logfireApiConfig, serializeAttributes } from './logfireApiConfig'
 import * as logfireApiConfigExports from './logfireApiConfig'
 import * as ULIDGeneratorExports from './ULIDGenerator'
 
+export * from './ai'
 export * from './AttributeScrubber'
 export { canonicalizeError, computeFingerprint } from './fingerprint'
 export { configureLogfireApi, logfireApiConfig, resolveBaseUrl, resolveSendToLogfire } from './logfireApiConfig'
@@ -213,6 +215,7 @@ export function reportError(message: string, error: Error, extraAttributes: Reco
 }
 
 const defaultExport = {
+  ...AIExports,
   ...AttributeScrubbingExports,
   ...fingerprintExports,
   ...ULIDGeneratorExports,
